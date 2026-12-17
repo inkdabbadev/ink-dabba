@@ -12,6 +12,18 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
 
+  async redirects() {
+    return [
+      {
+        // The destination blocks framing. Redirect before rendering studio chrome
+        // so its authentication, camera access, and navigation run on its own origin.
+        source: "/moving-help/:path*",
+        destination: "https://bhuvii-village-help.vercel.app/:path*",
+        permanent: false,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {
